@@ -1,0 +1,73 @@
+{
+  "dataset_name": "Manual Trend Replay - Outdoor Thermos Southeast Asia",
+  "dataset_type": "manual_replay_sample",
+  "source_note": "人工整理的演示趋势样本，参考公开短视频常见内容形式、TikTok Creative Center 可见内容类别和跨境卖家常见选题经验；不代表实时 TikTok 热点，不包含平台 API 抓取数据。",
+  "updated_at": "2026-06-14",
+  "signals": [
+    {
+      "id": "hot-day-cold-drink-test",
+      "name": "Hot Day Cold Drink Test",
+      "format": "在炎热天气中展示冷饮从出门到下午仍保持冰凉的过程。",
+      "audience_motivation": "东南亚用户对炎热天气、通勤和户外补水有强烈共鸣。",
+      "production_requirements": "冰块、冷饮、户外阳光、时间字幕、产品近景。",
+      "risk_notes": "不要承诺具体保冷小时数，除非有真实测试和证据。"
+    },
+    {
+      "id": "what-is-in-my-bag",
+      "name": "What Is In My Bag",
+      "format": "展示通勤包或旅行包里必备物品，突出保温杯作为日常装备。",
+      "audience_motivation": "生活方式内容容易让用户代入自己的通勤、上学、旅行场景。",
+      "production_requirements": "通勤包、桌面俯拍、产品与其他物品的组合展示。",
+      "risk_notes": "避免暗示所有用户都必须拥有该产品。"
+    },
+    {
+      "id": "camping-setup-checklist",
+      "name": "Camping Setup Checklist",
+      "format": "用清单方式展示短途露营或海边野餐必带装备。",
+      "audience_motivation": "户外、露营、海边旅行在东南亚年轻用户中具有内容吸引力。",
+      "production_requirements": "户外草地、露营垫、杯子、饮品、清单字幕。",
+      "risk_notes": "户外画面注意安全，不鼓励危险拍摄。"
+    },
+    {
+      "id": "car-commute-hydration",
+      "name": "Car Commute Hydration",
+      "format": "展示开车或骑行通勤时如何更方便地携带饮品。",
+      "audience_motivation": "通勤场景高频、实用，适合强调手柄、防漏和容量。",
+      "production_requirements": "车内杯架、包内收纳、防漏演示、手柄拿取。",
+      "risk_notes": "不要边开车边拍摄，所有车内镜头需在停车状态完成。"
+    },
+    {
+      "id": "ice-sound-satisfying",
+      "name": "Ice Sound Satisfying",
+      "format": "用冰块、倒水、开盖声音做短节奏的感官展示。",
+      "audience_motivation": "声音和近景画面容易制造停留时间，适合产品质感展示。",
+      "production_requirements": "近景镜头、清晰收音、冰块、倒水动作。",
+      "risk_notes": "使用自有声音或授权音乐，避免版权风险。"
+    },
+    {
+      "id": "one-bottle-for-whole-day",
+      "name": "One Bottle For The Whole Day",
+      "format": "展示从早上出门到傍晚回家的多个使用场景。",
+      "audience_motivation": "强调大容量和全天候陪伴，适合生活方式叙事。",
+      "production_requirements": "早晨、午后、傍晚三个场景，时间字幕。",
+      "risk_notes": "不要暗示适合所有人饮水量，表达为个人使用体验。"
+    },
+    {
+      "id": "gift-for-outdoor-friend",
+      "name": "Gift For Outdoor Friend",
+      "format": "把产品包装成适合露营、旅行、健身朋友的实用礼物。",
+      "audience_motivation": "礼物选题适合节日、生日和朋友关系场景。",
+      "production_requirements": "包装、礼物场景、户外朋友人设。",
+      "risk_notes": "不要写未核实价格或折扣。"
+    },
+    {
+      "id": "cheap-vs-useful-upgrade",
+      "name": "Useful Outdoor Upgrade",
+      "format": "展示一个简单装备如何提升户外体验。",
+      "audience_motivation": "用户喜欢低门槛、可马上理解的实用升级。",
+      "production_requirements": "旧杯对比、新杯使用、户外动作。",
+      "risk_notes": "不要贬低竞品或使用未授权品牌对比。"
+    }
+  ]
+}
+

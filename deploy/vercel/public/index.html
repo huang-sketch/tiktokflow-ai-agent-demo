@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTokFlow AI Agent Demo</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #17202a;
+      --muted: #667085;
+      --line: #d9dee7;
+      --primary: #176b87;
+      --primary-dark: #0f4d62;
+      --accent: #d97706;
+      --ok: #15803d;
+      --risk: #b42318;
+      --shadow: 0 14px 34px rgba(24, 33, 44, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      border: 1px solid #b8d7df;
+      background: #e8f4f7;
+      color: var(--primary-dark);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 24px 36px;
+      display: grid;
+      grid-template-columns: minmax(320px, 390px) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+    }
+
+    .form-panel {
+      padding: 18px;
+      align-self: start;
+      position: sticky;
+      top: 16px;
+    }
+
+    .output-panel {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .section {
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-child {
+      border-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid #cfd6e0;
+      border-radius: 6px;
+      padding: 10px 11px;
+      font: inherit;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: 2px solid rgba(23, 107, 135, 0.2);
+      border-color: var(--primary);
+    }
+
+    .actions {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 11px 12px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .secondary {
+      background: #eef1f5;
+      color: #263241;
+      border: 1px solid #d5dbe5;
+    }
+
+    .notice {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-left: 4px solid var(--accent);
+      background: #fff7ed;
+      color: #7c3d12;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fbfcfe;
+      min-height: 86px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1.2;
+      color: var(--primary-dark);
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      padding: 10px 8px;
+    }
+
+    th {
+      color: #344054;
+      background: #f9fafb;
+      font-size: 12px;
+    }
+
+    .score {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 28px;
+      border-radius: 6px;
+      background: #e8f4f7;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .brief-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .brief {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #ffffff;
+    }
+
+    .brief-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .brief-title small {
+      color: var(--muted);
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .brief p {
+      margin: 7px 0;
+    }
+
+    .script {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      white-space: pre-wrap;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: #eef6f8;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .check {
+      border-left: 4px solid var(--ok);
+      background: #f0fdf4;
+      border-radius: 6px;
+      padding: 9px 10px;
+      color: #14532d;
+      font-size: 13px;
+    }
+
+    .risk {
+      border-left-color: var(--risk);
+      background: #fff5f5;
+      color: #7a271a;
+    }
+
+    pre {
+      margin: 0;
+      padding: 12px;
+      overflow: auto;
+      max-height: 360px;
+      border-radius: 6px;
+      border: 1px solid #d8dee8;
+      background: #101828;
+      color: #e4e7ec;
+      font-size: 12px;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 920px) {
+      .topbar,
+      main {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .form-panel {
+        position: static;
+      }
+
+      .summary-grid,
+      .checks {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <h1>TikTokFlow AI Agent Demo</h1>
+        <p class="subtitle">整合 generate-tiktok-content-brief Skill 的跨境短视频内容机会与创作智能体</p>
+      </div>
+      <div class="badge">Semi-final Agent Prototype</div>
+    </div>
+  </header>
+
+  <main>
+    <aside class="panel form-panel">
+      <h2>输入产品信息</h2>
+      <p class="notice">当前演示使用内置候选趋势数据验证工作流，不代表 TikTok 实时趋势。</p>
+
+      <label for="category">产品品类</label>
+      <input id="category" value="家居收纳">
+
+      <label for="market">目标市场</label>
+      <input id="market" value="美国">
+
+      <label for="product">产品名称</label>
+      <input id="product" value="可折叠衣柜分隔板">
+
+      <label for="description">产品描述</label>
+      <textarea id="description">一款轻量分隔板，可把衣柜层板分成多个区域，适合租房、小户型和宿舍收纳。</textarea>
+
+      <label for="sellingPoints">核心卖点</label>
+      <textarea id="sellingPoints">无需工具安装
+节省衣柜垂直空间
+租房友好，可移动可复用</textarea>
+
+      <label for="tone">内容风格</label>
+      <select id="tone">
+        <option>真实体验、轻松幽默</option>
+        <option>专业测评、理性种草</option>
+        <option>生活方式、温和治愈</option>
+        <option>强痛点、快节奏转化</option>
+      </select>
+
+      <label for="assets">可用素材</label>
+      <textarea id="assets">产品样品、衣柜层板、折叠衣物、手机拍摄设备</textarea>
+
+      <div class="actions">
+        <button class="primary" id="generateBtn" type="button">生成内容包</button>
+        <button class="primary" id="llmBtn" type="button">调用 GLM-5.1</button>
+        <button class="secondary" id="copyBtn" type="button">复制 JSON</button>
+      </div>
+      <p class="footer-note" id="statusText">评审可修改任意输入后重新生成，验证 Agent 的交互方式和输出稳定性。</p>
+    </aside>
+
+    <section class="panel output-panel" aria-live="polite">
+      <div class="section">
+        <h2>Agent 输出概览</h2>
+        <div class="summary-grid" id="summaryGrid"></div>
+      </div>
+
+      <div class="section">
+        <h2>Top 5 内容机会</h2>
+        <div id="opportunityTable"></div>
+      </div>
+
+      <div class="section">
+        <h2>短视频内容包</h2>
+        <div class="brief-list" id="briefList"></div>
+      </div>
+
+      <div class="section">
+        <h2>风险提示与人工审核</h2>
+        <div class="checks" id="riskChecks"></div>
+      </div>
+
+      <div class="section">
+        <h2>结构化结果</h2>
+        <pre id="jsonOutput"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const trendSignals = [
+      {
+        id: "before-after-reset",
+        name: "Before and After Reset",
+        format: "展示凌乱或低效的初始状态，再揭示一个清爽的改善结果。",
+        motivation: "转变、满足感、实用灵感",
+        requirements: "清晰的前后对比画面",
+        risk: "避免通过剪辑夸大产品效果"
+      },
+      {
+        id: "three-things-i-wish-i-knew",
+        name: "Three Things I Wish I Knew",
+        format: "分享处理某个常见问题后的三个经验。",
+        motivation: "借鉴经验、快速学习",
+        requirements: "口播或旁白搭配文字叠加",
+        risk: "不要把个人经验写成绝对事实"
+      },
+      {
+        id: "small-space-hack",
+        name: "Small Space Hack",
+        format: "展示公寓、宿舍、小户型里的简单改善技巧。",
+        motivation: "节省空间、降低生活摩擦",
+        requirements: "紧凑房间或收纳区域演示",
+        risk: "不要使用未经测量的空间节省百分比"
+      },
+      {
+        id: "renter-friendly-upgrade",
+        name: "Renter-Friendly Upgrade",
+        format: "展示无需永久安装、不会破坏房屋的升级。",
+        motivation: "租房改善、不损坏押金",
+        requirements: "展示安装和移除过程",
+        risk: "确认产品适用于展示场景"
+      },
+      {
+        id: "oddly-satisfying-organization",
+        name: "Oddly Satisfying Organization",
+        format: "用干净的镜头序列展示整理过程和最终结果。",
+        motivation: "视觉满足、整理灵感",
+        requirements: "良好光线、近景、整洁结果",
+        risk: "使用已授权音乐和素材"
+      },
+      {
+        id: "problem-you-did-not-know",
+        name: "A Problem You Did Not Know You Had",
+        format: "揭示一个小的日常痛点，并展示实际解决方案。",
+        motivation: "发现问题、获得便利",
+        requirements: "可共鸣的问题场景和快速解决",
+        risk: "避免制造焦虑或夸大问题"
+      },
+      {
+        id: "one-minute-setup",
+        name: "One-Minute Setup",
+        format: "展示产品快速安装或使用过程。",
+        motivation: "低门槛、易使用",
+        requirements: "连续或清晰计时的设置过程",
+        risk: "时间声明必须能真实展示"
+      },
+      {
+        id: "expectation-vs-reality",
+        name: "Expectation vs Reality",
+        format: "用反差展示预期和真实体验。",
+        motivation: "幽默、惊喜、真实感",
+        requirements: "两组对比镜头和明确反转",
+        risk: "不要贬低竞品或虚构结果"
+      }
+    ];
+
+    let latestPackage = null;
+
+    function getInput() {
+      return {
+        category: document.getElementById("category").value.trim(),
+        market: document.getElementById("market").value.trim(),
+        product: document.getElementById("product").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        sellingPoints: document.getElementById("sellingPoints").value.split(/\n|；|;/).map(s => s.trim()).filter(Boolean),
+        tone: document.getElementById("tone").value,
+        assets: document.getElementById("assets").value.split(/\n|、|,|，/).map(s => s.trim()).filter(Boolean)
+      };
+    }
+
+    function normalizeLlmPackage(pkg) {
+      const top = pkg.top_5_content_opportunities || pkg.opportunities || [];
+      const briefs = pkg.content_briefs || pkg.briefs || [];
+      const input = getInput();
+      return {
+        notice: pkg.data_source || pkg.notice || "LLM output generated through local server.",
+        skill: "generate-tiktok-content-brief + GLM-5.1",
+        generated_at: new Date().toISOString(),
+        input,
+        summary: {
+          target_audience: pkg.input_summary?.audience || `${input.market} 的${input.category}潜在用户。`,
+          value: pkg.input_summary?.core_value || `帮助用户把 ${input.product} 转化为可拍摄、可审核的 TikTok 内容方案。`,
+          workflow: "产品理解 -> GLM-5.1 趋势评分 -> 内容机会排序 -> 脚本生成 -> 风险检查 -> 人工审核"
+        },
+        opportunities: top.map((item, index) => ({
+          id: item.id || `llm-${index + 1}`,
+          name: item.name || `机会 ${index + 1}`,
+          format: item.format || item.recommendation_reason || "",
+          score: item.score || 0,
+          scores: {
+            relevance: item.score_breakdown?.product_relevance || 0,
+            audience: item.score_breakdown?.audience_fit || 0,
+            creative: item.score_breakdown?.creative_adaptability || 0,
+            feasibility: item.score_breakdown?.production_feasibility || 0,
+            safety: item.score_breakdown?.content_safety || 0
+          },
+          reason: item.recommendation_reason || "",
+          risk: item.risk_note || ""
+        })),
+        briefs: briefs.map((brief, index) => ({
+          title: brief.title || `Brief ${index + 1}`,
+          angle: brief.creative_angle || brief.angle || "",
+          response: brief.intended_audience_response || "帮助用户理解产品价值并进入人工审核。",
+          hook: brief.hook || "",
+          script: Array.isArray(brief.script) ? brief.script.join("\n") : (brief.script || ""),
+          shots: brief.shot_list || brief.shots || [],
+          caption: brief.caption || "",
+          hashtags: brief.hashtags || [],
+          cta: brief.cta || "",
+          assets: Array.isArray(brief.required_assets) ? brief.required_assets.join("、") : (brief.assets || "")
+        })),
+        risk_checks: pkg.risk_checks || [],
+        human_review: pkg.human_review_checklist || pkg.human_review || [],
+        raw_llm_output: pkg
+      };
+    }
+
+    function includesAny(text, words) {
+      const normalized = text.toLowerCase();
+      return words.some(word => normalized.includes(word.toLowerCase()));
+    }
+
+    function scoreTrend(trend, input) {
+      const haystack = `${trend.name} ${trend.format} ${trend.motivation} ${trend.requirements} ${input.category} ${input.product} ${input.description} ${input.sellingPoints.join(" ")}`;
+      let relevance = 16;
+      let audience = 14;
+      let creative = 12;
+      let feasibility = 10;
+      let safety = 8;
+
+      if (includesAny(haystack, ["收纳", "organization", "space", "closet", "small", "renter", "整理", "空间", "租房"])) relevance += 9;
+      if (includesAny(haystack, ["美国", "租房", "apartment", "dorm", "renter", "小户型"])) audience += 7;
+      if (includesAny(trend.format, ["展示", "对比", "过程", "演示", "reveal", "demonstrate"])) creative += 6;
+      if (includesAny(trend.requirements, ["手机", "清晰", "展示", "过程", "低成本", "镜头"])) feasibility += 3;
+      if (includesAny(trend.risk, ["避免", "不要", "授权", "确认"])) safety -= 1;
+
+      relevance = Math.min(relevance, 30);
+      audience = Math.min(audience, 25);
+      creative = Math.min(creative, 20);
+      feasibility = Math.min(feasibility, 15);
+      safety = Math.max(Math.min(safety, 10), 5);
+
+      const total = relevance + audience + creative + feasibility + safety;
+      return {
+        ...trend,
+        score: total,
+        scores: { relevance, audience, creative, feasibility, safety },
+        reason: `该趋势能自然展示“${input.product}”的使用前后差异，适合${input.market}用户对${input.category}的实用型内容需求。`
+      };
+    }
+
+    function buildBriefs(input, bestTrend) {
+      const points = input.sellingPoints.length ? input.sellingPoints : ["使用简单", "节省空间", "适合日常生活"];
+      const assets = input.assets.join("、") || "产品样品、真实使用场景、手机拍摄设备";
+      const product = input.product || "该产品";
+      const marketPhrase = input.market || "目标市场";
+
+      return [
+        {
+          title: "方向一：痛点到解决方案",
+          angle: `用 ${bestTrend.name} 的结构展示整理前后的差异。`,
+          response: "让观众意识到自己的收纳问题，并愿意看完整个解决过程。",
+          hook: `If your closet always looks full but you still cannot find anything, try this setup.`,
+          script: `0-3s：展示凌乱衣柜，字幕写“Your closet is not too small. It is just not divided well.”
+4-10s：把衣物分区前后的状态快速对比。
+11-20s：展示 ${product} 如何放入层板，并强调 ${points[0]}。
+21-27s：展示整理后的效果和拿取动作。
+28-30s：提醒观众先确认尺寸，再决定是否适合自己的衣柜。`,
+          shots: ["凌乱衣柜全景", "手部安装近景", "衣物分区过程", "整理后拿取动作", "最终前后对比"],
+          caption: `A simple closet reset for small spaces. Measure first, then organize smarter.`,
+          hashtags: ["#homeorganization", "#closetreset", "#smallspace", "#renterfriendly", "#organizationtips"],
+          cta: "Save this before your next closet reset.",
+          assets
+        },
+        {
+          title: "方向二：一分钟产品演示",
+          angle: "用低门槛安装过程证明产品容易上手。",
+          response: "降低新用户对安装复杂度和使用成本的担心。",
+          hook: `No tools, no drilling, just one shelf reset.`,
+          script: `0-3s：镜头对准产品和衣柜层板，字幕写“No tools needed.”
+4-8s：展示打开或放置 ${product}。
+9-16s：把衣物按类别放回，突出 ${points[1] || points[0]}。
+17-24s：展示取放衣物是否方便。
+25-30s：总结适合租房、宿舍或小衣柜用户，并提示根据尺寸购买。`,
+          shots: ["产品开箱或摆放", "安装动作", "衣物重新分类", "取放动作", "尺寸提醒画面"],
+          caption: `A renter-friendly shelf divider idea for a cleaner closet routine.`,
+          hashtags: ["#renterfriendly", "#closethack", "#apartmentliving", "#organizedhome", "#homefinds"],
+          cta: "Would you use this in a rental closet?",
+          assets
+        },
+        {
+          title: "方向三：真实生活场景",
+          angle: "用轻松幽默的反差讲述整理失败和改造成功。",
+          response: "提高共鸣感，让内容不只是产品展示。",
+          hook: `Me: I have nothing to wear. Also my closet: hiding everything.`,
+          script: `0-4s：用夸张表情翻找衣柜。
+5-10s：字幕写“Problem: piles hide everything.”
+11-18s：展示 ${product} 把衣物分成清晰区域。
+19-25s：拿取衣物变得更直接，强调 ${points[2] || points[0]}。
+26-30s：结尾给出温和建议：先从一个层板开始，不要一次整理整间房。`,
+          shots: ["翻找衣柜", "问题字幕", "分区整理", "轻松拿取", "整理后日常使用"],
+          caption: `Start with one shelf. Small resets make the whole closet easier to use.`,
+          hashtags: ["#closetorganization", "#realisticreset", "#smallapartment", "#lifehack", "#tiktokmademetryit"],
+          cta: "Comment the messiest part of your closet.",
+          assets
+        }
+      ];
+    }
+
+    function generatePackage() {
+      const input = getInput();
+      const opportunities = trendSignals
+        .map(trend => scoreTrend(trend, input))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 5);
+
+      const briefs = buildBriefs(input, opportunities[0]);
+      latestPackage = {
+        notice: "This demo uses a prototype dataset and does not represent real-time TikTok trends.",
+        skill: "generate-tiktok-content-brief",
+        generated_at: new Date().toISOString(),
+        input,
+        summary: {
+          target_audience: `${input.market} 的${input.category}购买者、租房用户、小空间居住者和希望提高日常效率的内容观众。`,
+          value: `帮助用户把 ${input.product} 转化为可拍摄、可审核的 TikTok 内容方案。`,
+          workflow: "产品理解 -> 趋势评分 -> 内容机会排序 -> 脚本生成 -> 风险检查 -> 人工审核"
+        },
+        opportunities,
+        briefs,
+        risk_checks: [
+          "不承诺播放量、粉丝增长或销售结果。",
+          "所有效果画面需要基于真实拍摄，不通过剪辑夸大。",
+          "音乐、图片和视频素材需要拥有版权或授权。",
+          "涉及尺寸、承重、安装时间等具体声明时，需要产品事实支持。",
+          "发布前由用户完成最终审核。"
+        ],
+        human_review: [
+          "产品事实是否准确",
+          "是否有未经证实的绝对化表达",
+          "素材是否为自有或已授权",
+          "语言是否符合目标市场表达习惯",
+          "是否符合平台规则",
+          "是否由真人确认后再发布"
+        ]
+      };
+
+      render(latestPackage);
+    }
+
+    function render(pkg) {
+      document.getElementById("summaryGrid").innerHTML = [
+        ["Skill", pkg.skill],
+        ["机会数量", `${pkg.opportunities.length} 个`],
+        ["脚本数量", `${pkg.briefs.length} 条`],
+        ["审核节点", "人工确认"]
+      ].map(([label, value]) => `
+        <div class="metric">
+          <strong>${value}</strong>
+          <span>${label}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("opportunityTable").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>内容机会</th>
+              <th>总分</th>
+              <th>评分拆解</th>
+              <th>推荐理由</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${pkg.opportunities.map((item, index) => `
+              <tr>
+                <td>${index + 1}</td>
+                <td><strong>${item.name}</strong><br>${item.format}</td>
+                <td><span class="score">${item.score}</span></td>
+                <td>相关 ${item.scores.relevance} / 受众 ${item.scores.audience} / 创意 ${item.scores.creative} / 可行 ${item.scores.feasibility} / 安全 ${item.scores.safety}</td>
+                <td>${item.reason}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById("briefList").innerHTML = pkg.briefs.map((brief, index) => `
+        <article class="brief">
+          <div class="brief-title">
+            <h3>${brief.title}</h3>
+            <small>Brief ${index + 1}</small>
+          </div>
+          <p><strong>创意角度：</strong>${brief.angle}</p>
+          <p><strong>观众反应：</strong>${brief.response}</p>
+          <p><strong>前三秒 Hook：</strong>${brief.hook}</p>
+          <div class="script">${brief.script}</div>
+          <p><strong>分镜：</strong>${brief.shots.join(" -> ")}</p>
+          <p><strong>Caption：</strong>${brief.caption}</p>
+          <p><strong>CTA：</strong>${brief.cta}</p>
+          <p><strong>所需素材：</strong>${brief.assets}</p>
+          <div class="tags">${brief.hashtags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+        </article>
+      `).join("");
+
+      document.getElementById("riskChecks").innerHTML = [
+        ...pkg.risk_checks.map(text => `<div class="check risk">${text}</div>`),
+        ...pkg.human_review.map(text => `<div class="check">${text}</div>`)
+      ].join("");
+
+      document.getElementById("jsonOutput").textContent = JSON.stringify(pkg, null, 2);
+    }
+
+    async function copyJson() {
+      if (!latestPackage) generatePackage();
+      const text = JSON.stringify(latestPackage, null, 2);
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copyBtn").textContent = "已复制";
+        setTimeout(() => document.getElementById("copyBtn").textContent = "复制 JSON", 1200);
+      } catch (error) {
+        document.getElementById("jsonOutput").focus();
+      }
+    }
+
+    async function generateWithLlm() {
+      const button = document.getElementById("llmBtn");
+      const status = document.getElementById("statusText");
+      button.disabled = true;
+      button.textContent = "调用中...";
+      status.textContent = "正在通过本地后端调用 GLM-5.1，请稍等。";
+      try {
+        const response = await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...getInput(), trends: trendSignals })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.message || data.error || `HTTP ${response.status}`);
+        }
+        latestPackage = normalizeLlmPackage(data);
+        render(latestPackage);
+        status.textContent = "GLM-5.1 内容包已生成。";
+      } catch (error) {
+        status.textContent = `GLM-5.1 调用失败：${error.message}`;
+      } finally {
+        button.disabled = false;
+        button.textContent = "调用 GLM-5.1";
+      }
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", generatePackage);
+    document.getElementById("llmBtn").addEventListener("click", generateWithLlm);
+    document.getElementById("copyBtn").addEventListener("click", copyJson);
+    generatePackage();
+  </script>
+</body>
+</html>

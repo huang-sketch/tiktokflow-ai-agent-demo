@@ -1,0 +1,89 @@
+{
+  "dataset_name": "TikTokFlow AI Prototype Trend Signals",
+  "dataset_type": "demonstration_only",
+  "disclaimer": "This dataset is fictionalized for workflow demonstration and does not represent real-time TikTok trends.",
+  "updated_at": "2026-06-04",
+  "signals": [
+    {
+      "id": "before-after-reset",
+      "name": "Before and After Reset",
+      "format": "Show a messy or frustrating starting state, then reveal a satisfying improvement.",
+      "audience_motivation": "Transformation, satisfaction, and practical inspiration.",
+      "production_requirements": "A clear before state, an after state, and a visible transformation.",
+      "risk_notes": "Avoid editing that exaggerates the product result."
+    },
+    {
+      "id": "three-things-i-wish-i-knew",
+      "name": "Three Things I Wish I Knew",
+      "format": "Share three concise lessons learned after dealing with a common problem.",
+      "audience_motivation": "Learning from someone else's experience.",
+      "production_requirements": "Talking-head or voice-over footage with clear text overlays.",
+      "risk_notes": "Do not present personal opinion as universal fact."
+    },
+    {
+      "id": "small-space-hack",
+      "name": "Small Space Hack",
+      "format": "Demonstrate a simple improvement for apartments, dorm rooms, or compact homes.",
+      "audience_motivation": "Saving space and making daily life easier.",
+      "production_requirements": "A compact room or storage area and a clear demonstration.",
+      "risk_notes": "Avoid guaranteed space-saving percentages unless measured."
+    },
+    {
+      "id": "renter-friendly-upgrade",
+      "name": "Renter-Friendly Upgrade",
+      "format": "Show an improvement that does not require permanent installation or damage.",
+      "audience_motivation": "Improving a rented home without losing a deposit.",
+      "production_requirements": "Show installation and removal without tools or damage.",
+      "risk_notes": "Verify that the product is suitable for the demonstrated surface or use."
+    },
+    {
+      "id": "oddly-satisfying-organization",
+      "name": "Oddly Satisfying Organization",
+      "format": "Use clean visual sequences to organize items into a neat final arrangement.",
+      "audience_motivation": "Visual satisfaction and organization inspiration.",
+      "production_requirements": "Good lighting, close-up shots, and a tidy final reveal.",
+      "risk_notes": "Use owned or licensed music and footage."
+    },
+    {
+      "id": "problem-you-did-not-know",
+      "name": "A Problem You Did Not Know You Had",
+      "format": "Reveal a small daily frustration and demonstrate a practical fix.",
+      "audience_motivation": "Discovery and convenience.",
+      "production_requirements": "A relatable problem scene and an immediate solution.",
+      "risk_notes": "Avoid fear-based or manipulative claims."
+    },
+    {
+      "id": "one-minute-setup",
+      "name": "One-Minute Setup",
+      "format": "Demonstrate how quickly a product can be set up or used.",
+      "audience_motivation": "Ease of use and low effort.",
+      "production_requirements": "A continuous or clearly timed setup demonstration.",
+      "risk_notes": "Only use time claims that can be shown truthfully."
+    },
+    {
+      "id": "expectation-vs-reality",
+      "name": "Expectation vs Reality",
+      "format": "Compare an assumption about a product or problem with the real experience.",
+      "audience_motivation": "Humor, surprise, and authenticity.",
+      "production_requirements": "Two contrasting scenes with a clear payoff.",
+      "risk_notes": "Do not misrepresent competitor products or fabricate results."
+    },
+    {
+      "id": "pack-with-me",
+      "name": "Pack or Organize With Me",
+      "format": "Invite viewers into a step-by-step packing or organization routine.",
+      "audience_motivation": "Routine inspiration and calming process content.",
+      "production_requirements": "A sequence of organized actions and a final result.",
+      "risk_notes": "Avoid using third-party logos prominently without permission."
+    },
+    {
+      "id": "gift-idea-under-budget",
+      "name": "Useful Gift Idea",
+      "format": "Present a product as a practical gift for a specific type of person.",
+      "audience_motivation": "Finding useful and thoughtful gifts.",
+      "production_requirements": "A clear recipient persona and a product demonstration.",
+      "risk_notes": "Do not state a price unless it is current and verified."
+    }
+  ]
+}
+

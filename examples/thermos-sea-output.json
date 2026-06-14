@@ -1,0 +1,234 @@
+{
+  "run_type": "static_dry_run",
+  "data_source": "人工整理的演示趋势样本，参考公开短视频常见内容形式、TikTok Creative Center 可见内容类别和跨境卖家常见选题经验；不代表实时 TikTok 热点，不包含平台 API 抓取数据。",
+  "llm_policy": "This replay is deterministic and does not require an external LLM. In production, the generation step can be backed by an OpenAI-compatible LLM selected by environment configuration.",
+  "input": {
+    "product_category": "户外水具 / 保温杯",
+    "target_market": "东南亚，优先泰国和马来西亚",
+    "product_name": "户外大容量保温杯",
+    "product_description": "一款适合通勤、露营、海边旅行和长时间户外活动的大容量保温杯，带手柄和防漏杯盖。",
+    "selling_points": [
+      "大容量，适合长时间外出补水",
+      "保冷保温，适合炎热天气和户外场景",
+      "带手柄和防漏杯盖，方便通勤、露营和车内使用"
+    ],
+    "preferred_tone": "真实体验、轻松实用、偏生活方式",
+    "available_assets": [
+      "产品样品",
+      "冰块和冷饮",
+      "通勤包",
+      "车载杯架",
+      "户外草地或海边场景",
+      "手机拍摄设备"
+    ],
+    "trend_source_note": "候选趋势为人工整理的演示样本，参考公开短视频常见内容形式、TikTok Creative Center 可见内容类别和跨境卖家常见选题经验，不包含实时 TikTok API 数据。"
+  },
+  "top_5_content_opportunities": [
+    {
+      "id": "hot-day-cold-drink-test",
+      "name": "Hot Day Cold Drink Test",
+      "format": "在炎热天气中展示冷饮从出门到下午仍保持冰凉的过程。",
+      "score": 96,
+      "score_breakdown": {
+        "product_relevance": 29,
+        "audience_fit": 25,
+        "creative_adaptability": 20,
+        "production_feasibility": 15,
+        "content_safety": 7
+      },
+      "recommendation_reason": "该趋势能自然展示户外大容量保温杯在炎热、通勤和户外场景中的价值，制作成本低，且容易用真实画面证明卖点。",
+      "risk_note": "不要承诺具体保冷小时数，除非有真实测试和证据。"
+    },
+    {
+      "id": "camping-setup-checklist",
+      "name": "Camping Setup Checklist",
+      "format": "用清单方式展示短途露营或海边野餐必带装备。",
+      "score": 94,
+      "score_breakdown": {
+        "product_relevance": 28,
+        "audience_fit": 24,
+        "creative_adaptability": 20,
+        "production_feasibility": 15,
+        "content_safety": 7
+      },
+      "recommendation_reason": "该趋势能自然展示户外大容量保温杯在炎热、通勤和户外场景中的价值，制作成本低，且容易用真实画面证明卖点。",
+      "risk_note": "户外画面注意安全，不鼓励危险拍摄。"
+    },
+    {
+      "id": "car-commute-hydration",
+      "name": "Car Commute Hydration",
+      "format": "展示开车或骑行通勤时如何更方便地携带饮品。",
+      "score": 94,
+      "score_breakdown": {
+        "product_relevance": 28,
+        "audience_fit": 25,
+        "creative_adaptability": 19,
+        "production_feasibility": 15,
+        "content_safety": 7
+      },
+      "recommendation_reason": "该趋势能自然展示户外大容量保温杯在炎热、通勤和户外场景中的价值，制作成本低，且容易用真实画面证明卖点。",
+      "risk_note": "不要边开车边拍摄，所有车内镜头需在停车状态完成。"
+    },
+    {
+      "id": "one-bottle-for-whole-day",
+      "name": "One Bottle For The Whole Day",
+      "format": "展示从早上出门到傍晚回家的多个使用场景。",
+      "score": 93,
+      "score_breakdown": {
+        "product_relevance": 27,
+        "audience_fit": 24,
+        "creative_adaptability": 20,
+        "production_feasibility": 15,
+        "content_safety": 7
+      },
+      "recommendation_reason": "该趋势能自然展示户外大容量保温杯在炎热、通勤和户外场景中的价值，制作成本低，且容易用真实画面证明卖点。",
+      "risk_note": "不要暗示适合所有人饮水量，表达为个人使用体验。"
+    },
+    {
+      "id": "what-is-in-my-bag",
+      "name": "What Is In My Bag",
+      "format": "展示通勤包或旅行包里必备物品，突出保温杯作为日常装备。",
+      "score": 92,
+      "score_breakdown": {
+        "product_relevance": 27,
+        "audience_fit": 24,
+        "creative_adaptability": 19,
+        "production_feasibility": 15,
+        "content_safety": 7
+      },
+      "recommendation_reason": "该趋势能自然展示户外大容量保温杯在炎热、通勤和户外场景中的价值，制作成本低，且容易用真实画面证明卖点。",
+      "risk_note": "避免暗示所有用户都必须拥有该产品。"
+    }
+  ],
+  "content_briefs": [
+    {
+      "title": "方向一：炎热天气保冷测试",
+      "creative_angle": "使用 Hot Day Cold Drink Test 的测试结构，展示炎热天气下的真实使用体验。",
+      "hook": "It is 34C outside. Let's see if my drink still feels cold after a long day.",
+      "script": [
+        "0-3s：展示太阳、出门场景和装满冰饮的保温杯，字幕写 Hot day test.",
+        "4-9s：把冰块和冷饮倒入户外大容量保温杯，强调大容量，适合长时间外出补水。",
+        "10-18s：切换通勤、户外走路或海边休息画面，用时间字幕展示一天中的不同节点。",
+        "19-25s：打开杯盖展示冰饮状态，强调保冷保温，适合炎热天气和户外场景，但不承诺具体小时数。",
+        "26-30s：提醒观众根据自己的通勤时间和容量需求选择杯型。"
+      ],
+      "shot_list": [
+        "冰块入杯近景",
+        "出门装包",
+        "户外阳光场景",
+        "打开杯盖",
+        "手持产品结尾"
+      ],
+      "caption": "A simple hot-day drink test for commute, beach days, and weekend trips.",
+      "hashtags": [
+        "#outdoorlife",
+        "#commuteessentials",
+        "#colddrink",
+        "#southeastasia",
+        "#tumbler"
+      ],
+      "cta": "Save this if you always carry water outside.",
+      "required_assets": [
+        "产品样品",
+        "冰块和冷饮",
+        "通勤包",
+        "车载杯架",
+        "户外草地或海边场景",
+        "手机拍摄设备"
+      ]
+    },
+    {
+      "title": "方向二：东南亚通勤包必备",
+      "creative_angle": "把产品放进日常通勤包场景，减少硬广感。",
+      "hook": "Three things I bring when the weather is too hot to think.",
+      "script": [
+        "0-3s：俯拍通勤包和三个物品，字幕写 Hot weather commute kit.",
+        "4-10s：依次展示纸巾、防晒和保温杯。",
+        "11-18s：展示户外大容量保温杯的手柄、防漏杯盖和包内摆放方式，强调带手柄和防漏杯盖，方便通勤、露营和车内使用。",
+        "19-25s：切到办公室、车内或校园使用场景。",
+        "26-30s：结尾提问：What is always in your bag?"
+      ],
+      "shot_list": [
+        "通勤包俯拍",
+        "三件物品排列",
+        "防漏杯盖近景",
+        "车内或办公室使用",
+        "评论提问画面"
+      ],
+      "caption": "Hot weather commute essentials that actually make the day easier.",
+      "hashtags": [
+        "#whatsinmybag",
+        "#commuteroutine",
+        "#dailyessentials",
+        "#tumblercup",
+        "#hotweather"
+      ],
+      "cta": "Comment your must-have commute item.",
+      "required_assets": [
+        "产品样品",
+        "冰块和冷饮",
+        "通勤包",
+        "车载杯架",
+        "户外草地或海边场景",
+        "手机拍摄设备"
+      ]
+    },
+    {
+      "title": "方向三：海边和露营装备清单",
+      "creative_angle": "用清单内容展示产品在短途户外活动中的作用。",
+      "hook": "Packing for a beach day? Do not forget the boring item you will use the most.",
+      "script": [
+        "0-3s：展示海边或草地场景，字幕写 Beach day checklist.",
+        "4-12s：快速展示野餐垫、零食、防晒和保温杯。",
+        "13-20s：给户外大容量保温杯一个独立镜头，展示大容量和手柄携带。",
+        "21-26s：倒出冷饮或打开杯盖，展示真实使用动作。",
+        "27-30s：结尾提醒使用自有素材和真实体验，不夸大性能。"
+      ],
+      "shot_list": [
+        "户外场景建立镜头",
+        "装备清单快切",
+        "手柄携带",
+        "倒饮品",
+        "清单结尾"
+      ],
+      "caption": "A practical beach-day checklist for hot weather weekends.",
+      "hashtags": [
+        "#beachday",
+        "#campinggear",
+        "#outdooressentials",
+        "#travelkit",
+        "#hydration"
+      ],
+      "cta": "Save this checklist for your next weekend trip.",
+      "required_assets": [
+        "产品样品",
+        "冰块和冷饮",
+        "通勤包",
+        "车载杯架",
+        "户外草地或海边场景",
+        "手机拍摄设备"
+      ]
+    }
+  ],
+  "risk_checks": [
+    "不得承诺具体保冷小时数，除非有真实测试记录和产品证明。",
+    "不得承诺播放量、粉丝增长或销售转化。",
+    "车内镜头必须在停车状态拍摄，不鼓励危险拍摄。",
+    "音乐、图片、视频素材必须自有或已授权。",
+    "价格、折扣、认证、容量等事实需要发布前再次核验。"
+  ],
+  "human_review_checklist": [
+    "产品容量、材质、保冷保温描述是否准确",
+    "脚本是否避免绝对化和夸大表达",
+    "镜头素材是否可由团队真实拍摄",
+    "目标市场语言是否自然",
+    "版权和平台规则是否已检查",
+    "是否由真人审核后再发布"
+  ],
+  "validation_sample": {
+    "functionality": "通过：dry-run 可在本地生成 Top 5 机会、3 条脚本、风险检查和 JSON 输出。",
+    "efficiency": "样例运行时间通常低于 1 秒；人工完成同等结构内容预计需要 30-60 分钟。",
+    "quality": "样例包含评分理由、分镜、CTA、素材清单和风险约束，可供运营人员复核。",
+    "user_value": "用户可直接把输出交给创作者拍摄，或作为下一轮 LLM 生成和人工修改的输入。"
+  }
+}

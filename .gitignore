@@ -1,0 +1,5 @@
+.env
+*.log
+__pycache__/
+*.pyc
+_submission_staging_*/
