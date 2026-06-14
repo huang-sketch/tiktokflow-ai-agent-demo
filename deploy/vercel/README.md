@@ -8,7 +8,7 @@ Set these in Vercel Project Settings -> Environment Variables:
 
 ```text
 APP_KEY=<official compute app key>
-MODEL_ID=GLM-5.1
+MODEL_ID=glm-5.1
 AI_BASE_URL=https://ai.synnovator.com/v1
 ```
 
@@ -31,4 +31,3 @@ https://tiktokflow-ai-agent-demo.vercel.app
 ```
 
 Use that URL as the demo link.
-

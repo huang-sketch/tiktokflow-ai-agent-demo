@@ -269,7 +269,7 @@ Model: <MODEL_ID>
 
 ```powershell
 $env:APP_KEY="赛事官方 APP_KEY"
-$env:MODEL_ID="GLM-5.1"
+$env:MODEL_ID="glm-5.1"
 python scripts\llm_run.py --output examples\thermos-sea-llm-output.json
 ```
 

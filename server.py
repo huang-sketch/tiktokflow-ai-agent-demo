@@ -67,7 +67,7 @@ class Handler(SimpleHTTPRequestHandler):
             return
 
         app_key = os.getenv("APP_KEY")
-        model_id = os.getenv("MODEL_ID", "GLM-5.1")
+        model_id = os.getenv("MODEL_ID", "glm-5.1")
         base_url = os.getenv("AI_BASE_URL", DEFAULT_BASE_URL)
         if not app_key:
             self.send_json(
@@ -111,7 +111,7 @@ def main():
     server = ThreadingHTTPServer((host, port), Handler)
     print(f"Demo URL: http://{host}:{port}/demo/")
     print("API key source: .env or APP_KEY environment variable")
-    print("Model:", os.getenv("MODEL_ID", "GLM-5.1"))
+    print("Model:", os.getenv("MODEL_ID", "glm-5.1"))
     try:
         server.serve_forever()
     except KeyboardInterrupt:
@@ -121,4 +121,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

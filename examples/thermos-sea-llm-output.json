@@ -1,0 +1,111 @@
+{
+  "run_type": "llm_raw_fallback",
+  "data_source": "GLM returned non-JSON text; this package preserves the raw model output and keeps the demo usable.",
+  "input_summary": {
+    "audience": "东南亚，优先泰国和马来西亚 users interested in 户外水具 / 保温杯",
+    "core_value": "户外大容量保温杯: 大容量，适合长时间外出补水; 保冷保温，适合炎热天气和户外场景; 带手柄和防漏杯盖，方便通勤、露营和车内使用"
+  },
+  "top_5_content_opportunities": [
+    {
+      "rank": 1,
+      "id": "hot-day-cold-drink-test",
+      "name": "Hot Day Cold Drink Test",
+      "score": 90,
+      "recommendation_reason": "东南亚用户对炎热天气、通勤和户外补水有强烈共鸣。",
+      "risk_note": "不要承诺具体保冷小时数，除非有真实测试和证据。"
+    },
+    {
+      "rank": 2,
+      "id": "what-is-in-my-bag",
+      "name": "What Is In My Bag",
+      "score": 87,
+      "recommendation_reason": "生活方式内容容易让用户代入自己的通勤、上学、旅行场景。",
+      "risk_note": "避免暗示所有用户都必须拥有该产品。"
+    },
+    {
+      "rank": 3,
+      "id": "camping-setup-checklist",
+      "name": "Camping Setup Checklist",
+      "score": 84,
+      "recommendation_reason": "户外、露营、海边旅行在东南亚年轻用户中具有内容吸引力。",
+      "risk_note": "户外画面注意安全，不鼓励危险拍摄。"
+    },
+    {
+      "rank": 4,
+      "id": "car-commute-hydration",
+      "name": "Car Commute Hydration",
+      "score": 81,
+      "recommendation_reason": "通勤场景高频、实用，适合强调手柄、防漏和容量。",
+      "risk_note": "不要边开车边拍摄，所有车内镜头需在停车状态完成。"
+    },
+    {
+      "rank": 5,
+      "id": "ice-sound-satisfying",
+      "name": "Ice Sound Satisfying",
+      "score": 78,
+      "recommendation_reason": "声音和近景画面容易制造停留时间，适合产品质感展示。",
+      "risk_note": "使用自有声音或授权音乐，避免版权风险。"
+    }
+  ],
+  "content_briefs": [
+    {
+      "title": "GLM Raw Strategy Output",
+      "creative_angle": "The official model returned strategy text instead of strict JSON. Review the raw output below.",
+      "hook": "Review the AI-generated strategy before publishing.",
+      "script": [
+        "1. **理解目标**：用户希望根据提供的产品输入和候选趋势，为 TikTok 内容简报生成一个紧凑的 JSON 对象。我必须严格遵守规则：只输出 JSON，第一个字符是 `{`，最后一个字符是 `}`，没有 markdown/代码块，没有解释，使用中文进行分析，英文用于 hook/caption/cta/hashtags，恰好 5 个机会，恰好 3 个简报，不承诺播放量/销售，不编造产品事实，保留人工审核节点。\n\n2. **分析输入**：\n    *   **产品**：户外大容量保温杯 (户外大容量保温杯)\n    *   **市场**：东南亚（泰国、马来西亚）\n    *   **卖点**：大容量（长时间补水），保冷保温（适合炎热天气/户外），带手柄和防漏杯盖（方便通勤/露营/车内使用）。\n    *   **基调**：真实体验、轻松实用、偏生活方式。\n    *   **可用资产**：产品样品、冰块和冷饮、通勤包、车载杯架、户外草地或海边场景、手机拍摄设备。\n    *   **趋势**：\n        1. hot-day-cold-drink-test（炎热天气冷饮测试）\n        2. what-is-in-my-bag（包里有什么）\n        3. camping-setup-checklist（露营装备清单）\n        4. car-commute-hydration（汽车通勤补水）\n        5. ice-sound-satisfying（冰块声音解压）\n        6. one-bottle-for-whole-day（一整天的水瓶）\n\n3. **构建输出**：\n    *   `run_type`：\"content_brief_generation\"\n    *   `data_source`：\"Manual Trend Replay - Outdoor Thermos Southeast Asia\"\n    *   `input_summary`：产品与市场的简短中文摘要。\n    *   `top_5_content_opportunities`：从 6 个趋势中选择 5 个，进行排名，分配 ID、名称、分数、推荐理由（中文）、风险提示（中文）。\n    *   `content_briefs`：3 个简报，每个包含 title（中文）、creative_angle（中文）、hook（英文）、script（中文）、shot_list（中文）、caption（英文）、hashtags（英文）、cta（英文）、required_assets（中文）。\n    *   `risk_checks`：中文的合规/风险检查。\n    *   `human_review_checklist`：供人工审核的中文检查清单"
+      ],
+      "shot_list": [
+        "产品样品",
+        "冰块和冷饮",
+        "通勤包",
+        "车载杯架",
+        "户外草地或海边场景",
+        "手机拍摄设备"
+      ],
+      "caption": "AI-assisted TikTok content planning draft.",
+      "hashtags": [
+        "#TikTokStrategy",
+        "#CrossBorder",
+        "#ContentPlanning"
+      ],
+      "cta": "Review and adapt this draft before filming.",
+      "required_assets": [
+        "产品样品",
+        "冰块和冷饮",
+        "通勤包",
+        "车载杯架",
+        "户外草地或海边场景",
+        "手机拍摄设备"
+      ]
+    }
+  ],
+  "risk_checks": [
+    "The model output must be reviewed by a human because it was not strict JSON.",
+    "Do not publish unsupported product claims.",
+    "Do not claim this uses real-time TikTok API data."
+  ],
+  "human_review_checklist": [
+    "Verify product facts.",
+    "Check platform and copyright risks.",
+    "Rewrite any unsupported claim before publishing."
+  ],
+  "raw_llm_output": "1. **理解目标**：用户希望根据提供的产品输入和候选趋势，为 TikTok 内容简报生成一个紧凑的 JSON 对象。我必须严格遵守规则：只输出 JSON，第一个字符是 `{`，最后一个字符是 `}`，没有 markdown/代码块，没有解释，使用中文进行分析，英文用于 hook/caption/cta/hashtags，恰好 5 个机会，恰好 3 个简报，不承诺播放量/销售，不编造产品事实，保留人工审核节点。\n\n2. **分析输入**：\n    *   **产品**：户外大容量保温杯 (户外大容量保温杯)\n    *   **市场**：东南亚（泰国、马来西亚）\n    *   **卖点**：大容量（长时间补水），保冷保温（适合炎热天气/户外），带手柄和防漏杯盖（方便通勤/露营/车内使用）。\n    *   **基调**：真实体验、轻松实用、偏生活方式。\n    *   **可用资产**：产品样品、冰块和冷饮、通勤包、车载杯架、户外草地或海边场景、手机拍摄设备。\n    *   **趋势**：\n        1. hot-day-cold-drink-test（炎热天气冷饮测试）\n        2. what-is-in-my-bag（包里有什么）\n        3. camping-setup-checklist（露营装备清单）\n        4. car-commute-hydration（汽车通勤补水）\n        5. ice-sound-satisfying（冰块声音解压）\n        6. one-bottle-for-whole-day（一整天的水瓶）\n\n3. **构建输出**：\n    *   `run_type`：\"content_brief_generation\"\n    *   `data_source`：\"Manual Trend Replay - Outdoor Thermos Southeast Asia\"\n    *   `input_summary`：产品与市场的简短中文摘要。\n    *   `top_5_content_opportunities`：从 6 个趋势中选择 5 个，进行排名，分配 ID、名称、分数、推荐理由（中文）、风险提示（中文）。\n    *   `content_briefs`：3 个简报，每个包含 title（中文）、creative_angle（中文）、hook（英文）、script（中文）、shot_list（中文）、caption（英文）、hashtags（英文）、cta（英文）、required_assets（中文）。\n    *   `risk_checks`：中文的合规/风险检查。\n    *   `human_review_checklist`：供人工审核的中文检查清单。\n\n4. **起草内容 - 机会（前 5 名）**：\n    *   排名 1：hot-day-cold-drink-test（与东南亚炎热天气高度相关）。分数：95。\n    *   排名 2：one-bottle-for-whole-day（完美契合大容量和生活方式基调）。分数：90。\n    *   排名 3：car-commute-hydration（契合手柄/防漏/车载杯架资产）。分数：88。\n    *   排名 4：what-is-in-my-bag（生活方式，易产生共鸣）。分数：85。\n    *   排名 5：camping-setup-checklist（契合户外/海边资产）。分数：82。\n    *   *跳过：ice-sound-satisfying（不错，但与其他相比，与核心卖点的联系较弱）。*\n\n5. **起草内容 - 简报（3 个简报）**：\n    *   *简报 1（基于 hot-day-cold-drink-test）*：\n        *",
+  "_llm_call": {
+    "endpoint": "https://ai.synnovator.com/v1/chat/completions",
+    "model": "glm-51",
+    "elapsed_ms": 30971.86,
+    "finish_reason": "length",
+    "usage": {
+      "completion_tokens": 750,
+      "prompt_tokens": 1224,
+      "total_tokens": 1974,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+}

@@ -246,7 +246,7 @@ LLM 选型说明：
 
 ```text
 APP_KEY=你的赛事官方 APP_KEY
-MODEL_ID=GLM-5.1
+MODEL_ID=glm-5.1
 AI_BASE_URL=https://ai.synnovator.com/v1
 DEMO_HOST=127.0.0.1
 DEMO_PORT=8000
@@ -258,7 +258,7 @@ DEMO_PORT=8000
 
 ```powershell
 $env:APP_KEY="你的赛事官方 APP_KEY"
-$env:MODEL_ID="GLM-5.1"
+$env:MODEL_ID="glm-5.1"
 $env:AI_BASE_URL="https://ai.synnovator.com/v1"
 ```
 
@@ -312,7 +312,7 @@ python server.py
 
 ```text
 APP_KEY=你的赛事官方 APP_KEY
-MODEL_ID=GLM-5.1
+MODEL_ID=glm-5.1
 AI_BASE_URL=https://ai.synnovator.com/v1
 ```
 

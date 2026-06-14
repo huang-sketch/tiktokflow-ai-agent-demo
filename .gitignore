@@ -3,3 +3,4 @@
 __pycache__/
 *.pyc
 _submission_staging_*/
+examples/*-raw.txt

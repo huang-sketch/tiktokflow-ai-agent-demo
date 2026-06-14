@@ -57,7 +57,7 @@ python scripts\dry_run.py --output examples\thermos-sea-output.json
 
 ```powershell
 $env:APP_KEY="赛事官方 APP_KEY"
-$env:MODEL_ID="GLM-5.1"
+$env:MODEL_ID="glm-5.1"
 $env:AI_BASE_URL="https://ai.synnovator.com/v1"
 python scripts\llm_run.py --output examples\thermos-sea-llm-output.json
 ```
@@ -78,7 +78,7 @@ API Key 填写位置推荐使用项目根目录的 `.env` 文件：
 
 ```text
 APP_KEY=赛事官方 APP_KEY
-MODEL_ID=GLM-5.1
+MODEL_ID=glm-5.1
 AI_BASE_URL=https://ai.synnovator.com/v1
 ```
 
@@ -98,7 +98,7 @@ Vercel 环境变量：
 
 ```text
 APP_KEY=赛事官方 APP_KEY
-MODEL_ID=GLM-5.1
+MODEL_ID=glm-5.1
 AI_BASE_URL=https://ai.synnovator.com/v1
 ```
 

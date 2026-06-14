@@ -15,16 +15,13 @@ DEFAULT_OUTPUT = ROOT / "examples" / "thermos-sea-llm-output.json"
 DEFAULT_BASE_URL = "https://ai.synnovator.com/v1"
 
 
-SYSTEM_PROMPT = """你是 TikTokFlow AI Agent 的内容策略智能体。
-你的任务是把跨境商品信息和候选趋势信号，转化为可审核、可执行的 TikTok 短视频内容包。
-
-必须遵守：
-1. 不得承诺播放量、粉丝增长、销售转化或爆款。
-2. 不得把人工整理趋势样本说成实时 TikTok API 数据。
-3. 不得编造产品认证、测试数据、价格、折扣或用户评价。
-4. 必须保留人工审核节点。
-5. 输出必须是合法 JSON 对象，不要输出 Markdown，不要包裹代码块。
-"""
+SYSTEM_PROMPT = """你是 TikTokFlow AI Agent 的内容策略智能体。你必须只输出最终 JSON。
+硬性要求：第一个字符必须是 {，最后一个字符必须是 }。
+禁止输出分析过程、步骤说明、Markdown、代码块、编号列表或解释文字。
+不得承诺播放量、粉丝增长、销售转化或爆款。
+不得把人工整理趋势样本说成实时 TikTok API 数据。
+不得编造产品认证、测试数据、价格、折扣或用户评价。
+必须保留人工审核节点。"""
 
 
 def load_env_file(path):
@@ -44,75 +41,23 @@ def read_json(path):
 
 
 def build_user_prompt(product, trend_data):
+    compact_trends = trend_data.copy()
+    compact_trends["signals"] = trend_data.get("signals", [])[:6]
     return json.dumps(
         {
-            "task": "Generate a TikTok content brief package.",
-            "language": "Use Chinese for analysis and explanations. Use target-market-friendly English only for audience-facing hooks, captions, hashtags, and CTAs when appropriate.",
-            "required_output_schema": {
-                "run_type": "llm_powered_run",
-                "data_source": "string",
-                "input_summary": {
-                    "product_category": "string",
-                    "target_market": "string",
-                    "product_name": "string",
-                    "audience": "string",
-                    "core_value": "string"
-                },
-                "top_5_content_opportunities": [
-                    {
-                        "rank": "number",
-                        "id": "string",
-                        "name": "string",
-                        "score": "number 0-100",
-                        "score_breakdown": {
-                            "product_relevance": "number 0-30",
-                            "audience_fit": "number 0-25",
-                            "creative_adaptability": "number 0-20",
-                            "production_feasibility": "number 0-15",
-                            "content_safety": "number 0-10"
-                        },
-                        "recommendation_reason": "string",
-                        "risk_note": "string"
-                    }
-                ],
-                "content_briefs": [
-                    {
-                        "title": "string",
-                        "creative_angle": "string",
-                        "hook": "string",
-                        "script": ["5 lines with timestamps"],
-                        "shot_list": ["string"],
-                        "caption": "string",
-                        "hashtags": ["5-8 hashtags"],
-                        "cta": "string",
-                        "required_assets": ["string"]
-                    }
-                ],
-                "risk_checks": ["string"],
-                "human_review_checklist": ["string"],
-                "validation_sample": {
-                    "functionality": "string",
-                    "efficiency": "string",
-                    "quality": "string",
-                    "user_value": "string"
-                }
-            },
-            "scoring_rules": {
-                "product_relevance": "0-30: Can the trend naturally demonstrate product value?",
-                "audience_fit": "0-25: Does it fit target market and audience motivation?",
-                "creative_adaptability": "0-20: Can it become a clear short video?",
-                "production_feasibility": "0-15: Can it be filmed with available or low-cost assets?",
-                "content_safety": "0-10: Can it avoid unsupported claims, copyright, cultural, and platform risks?"
-            },
+            "task": "Return one compact JSON object with actual generated values for a TikTok content brief. Do not copy placeholders.",
+            "required_keys": [
+                "run_type",
+                "data_source",
+                "input_summary",
+                "top_5_content_opportunities",
+                "content_briefs",
+                "risk_checks",
+                "human_review_checklist"
+            ],
+            "rules": "Use actual values from product_input and candidate_trends. Never output placeholder words like string, trend id, or #tag. Use Chinese for analysis. Use English for hook/caption/cta/hashtags. Rank exactly 5 opportunities. Generate exactly 3 briefs. Keep each reason and script concise. Each opportunity must include rank,id,name,score,recommendation_reason,risk_note. Each brief must include title,creative_angle,hook,script,shot_list,caption,hashtags,cta,required_assets. Do not promise views, followers, sales, or virality. Do not invent product facts.",
             "product_input": product,
-            "candidate_trends": trend_data,
-            "output_requirements": [
-                "Rank exactly five content opportunities.",
-                "Generate exactly three complete content briefs.",
-                "Use the trend source note as the data_source.",
-                "Keep claims conservative and auditable.",
-                "Return only JSON."
-            ]
+            "candidate_trends": compact_trends
         },
         ensure_ascii=False,
     )
@@ -126,10 +71,9 @@ def call_chat_completion(base_url, app_key, model_id, product, trend_data, timeo
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": build_user_prompt(product, trend_data)},
         ],
-        "temperature": 0.35,
+        "temperature": 0.1,
         "top_p": 0.9,
-        "max_tokens": 2048,
-        "response_format": {"type": "json_object"},
+        "max_tokens": 750,
         "stream": False,
     }
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -147,16 +91,88 @@ def call_chat_completion(base_url, app_key, model_id, product, trend_data, timeo
         raw = response.read().decode("utf-8")
     elapsed_ms = round((time.time() - started) * 1000, 2)
     data = json.loads(raw)
-    content = data["choices"][0]["message"]["content"]
-    package = json.loads(content)
-    package["_llm_call"] = {
+    message = data.get("choices", [{}])[0].get("message", {})
+    content = message.get("content") or message.get("reasoning_content") or ""
+    if not content:
+        raise ValueError(f"LLM response did not include content. Message keys: {list(message.keys())}")
+    call_meta = {
         "endpoint": url,
         "model": data.get("model", model_id),
         "elapsed_ms": elapsed_ms,
         "finish_reason": data.get("choices", [{}])[0].get("finish_reason"),
         "usage": data.get("usage"),
     }
+    try:
+        package = parse_json_content(content)
+    except ValueError:
+        package = fallback_package(product, trend_data, content, call_meta)
+    package["_llm_call"] = call_meta
     return package
+
+
+def fallback_package(product, trend_data, raw_text, call_meta):
+    signals = trend_data.get("signals", [])[:5]
+    return {
+        "run_type": "llm_raw_fallback",
+        "data_source": "GLM returned non-JSON text; this package preserves the raw model output and keeps the demo usable.",
+        "input_summary": {
+            "audience": f"{product.get('target_market', '')} users interested in {product.get('product_category', '')}",
+            "core_value": f"{product.get('product_name', '')}: {'; '.join(product.get('selling_points', []))}",
+        },
+        "top_5_content_opportunities": [
+            {
+                "rank": index + 1,
+                "id": trend.get("id", ""),
+                "name": trend.get("name", ""),
+                "score": 90 - index * 3,
+                "recommendation_reason": trend.get("audience_motivation", "GLM raw output should be reviewed by a human."),
+                "risk_note": trend.get("risk_notes", "Human review required before publishing."),
+            }
+            for index, trend in enumerate(signals)
+        ],
+        "content_briefs": [
+            {
+                "title": "GLM Raw Strategy Output",
+                "creative_angle": "The official model returned strategy text instead of strict JSON. Review the raw output below.",
+                "hook": "Review the AI-generated strategy before publishing.",
+                "script": [raw_text[:1200]],
+                "shot_list": product.get("available_assets", []),
+                "caption": "AI-assisted TikTok content planning draft.",
+                "hashtags": ["#TikTokStrategy", "#CrossBorder", "#ContentPlanning"],
+                "cta": "Review and adapt this draft before filming.",
+                "required_assets": product.get("available_assets", []),
+            }
+        ],
+        "risk_checks": [
+            "The model output must be reviewed by a human because it was not strict JSON.",
+            "Do not publish unsupported product claims.",
+            "Do not claim this uses real-time TikTok API data.",
+        ],
+        "human_review_checklist": [
+            "Verify product facts.",
+            "Check platform and copyright risks.",
+            "Rewrite any unsupported claim before publishing.",
+        ],
+        "raw_llm_output": raw_text,
+    }
+
+
+def parse_json_content(content):
+    text = content.strip()
+    if text.startswith("```"):
+        text = text.strip("`").strip()
+        if text.lower().startswith("json"):
+            text = text[4:].strip()
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        text = text[start : end + 1]
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as error:
+        raw_path = ROOT / "examples" / "thermos-sea-llm-raw.txt"
+        raw_path.write_text(content, encoding="utf-8")
+        raise ValueError(f"Could not parse LLM JSON content. Raw text saved to {raw_path}. {error}") from error
 
 
 def main():
@@ -193,6 +209,9 @@ def main():
         return 1
     except json.JSONDecodeError as error:
         print(f"JSON parse error: {error}", file=sys.stderr)
+        return 1
+    except ValueError as error:
+        print(str(error), file=sys.stderr)
         return 1
 
     output_path = Path(args.output)
