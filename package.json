@@ -1,0 +1,10 @@
+{
+  "name": "tiktokflow-ai-agent-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  }
+}
+
