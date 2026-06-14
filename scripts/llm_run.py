@@ -27,6 +27,18 @@ SYSTEM_PROMPT = """你是 TikTokFlow AI Agent 的内容策略智能体。
 """
 
 
+def load_env_file(path):
+    env_path = Path(path)
+    if not env_path.exists():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
 def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
@@ -148,6 +160,8 @@ def call_chat_completion(base_url, app_key, model_id, product, trend_data, timeo
 
 
 def main():
+    load_env_file(ROOT / ".env")
+
     parser = argparse.ArgumentParser(description="Run TikTokFlow AI with the official compute endpoint.")
     parser.add_argument("--input", default=str(DEFAULT_INPUT), help="Path to product input JSON.")
     parser.add_argument("--trends", default=str(DEFAULT_TRENDS), help="Path to candidate trend JSON.")
@@ -192,4 +206,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
